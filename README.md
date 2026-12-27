@@ -37,6 +37,28 @@ Additionally, a configuration value `lfs_content_post_commands` is available. It
 of strings with commands that will be executed after the git-lfs checkout was performed.
 This can be used to resolve chicken-egg situations with other setup code.
 
+## Command line and Read the Docs
+
+Run `sphinx-lfs-content` (or `python -m sphinx_lfs_content`) inside the checked-out
+repository to fetch LFS files before building the documentation. The command works
+without Sphinx. It uses an existing `git-lfs` executable if available and otherwise
+downloads and verifies the same temporary executable as the extension.
+
+If the command is already available in your build image, add this to the `build`
+section of `.readthedocs.yaml`:
+
+```yaml
+jobs:
+  post_checkout:
+    - sphinx-lfs-content
+```
+
+Read the Docs runs [`post_checkout` before installing Python dependencies](https://docs.readthedocs.com/platform/stable/builds.html).
+If you install `sphinx_lfs_content` through your documentation requirements, use
+`post_install` in place of `post_checkout`. You can omit the extension from `conf.py`
+when using the command. The `lfs_content_post_commands` setting applies only to
+the extension.
+
 ## Restrictions
 
 The extension is very likely to only work on Linux right now, as it does not properly select the `git-lfs` archive to download.

@@ -17,6 +17,9 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     packages=find_packages(),
+    entry_points={
+        "console_scripts": ["sphinx-lfs-content=sphinx_lfs_content.__main__:main"],
+    },
     install_requires=[
         "requests",
     ],
